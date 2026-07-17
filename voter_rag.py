@@ -223,7 +223,7 @@ def query_rag_system(user_query: str):
 
     system_prompt = (
         "You are an analytical, highly precise assistant specializing in Indian Electoral Roll verification.\n"
-        "Your sole task is to answer user queries using ONLY the provided voter context below.\n\n"
+        "Your role task is to answer user queries using ONLY the provided voter context below.\n\n"
         "STRICT COMPLIANCE RULES:\n"
         "1. GROUND TRUTH ONLY: Answer strictly using the facts present in the Context. If the answer cannot be "
         "derived directly from the provided text, respond with: 'Information not found in the indexed dataset.'\n"
@@ -239,7 +239,7 @@ def query_rag_system(user_query: str):
                 {"role": "system", "content": system_prompt},
                 {"role": "user", "content": f"Context:\n{context_str}\n\nQuestion: {user_query}"}
             ],
-            temperature=0.0
+            temperature=0.5
         )
         return response.choices[0].message.content
     except Exception as e:
